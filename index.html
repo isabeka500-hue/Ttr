@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Kick:Arcade Kickboxing</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="game"></div>
+<div id="hud">
+  <div class="bars">
+    <div class="side"><b>ТЫ</b><div class="bar"><i id="hp1"></i></div><div class="bar st"><i id="st1"></i></div></div>
+    <div id="round">РАУНД 1</div>
+    <div class="side r"><b>СОПЕРНИК</b><div class="bar"><i id="hp2"></i></div><div class="bar st"><i id="st2"></i></div></div>
+  </div>
+  <div id="msg"></div>
+</div>
+<div id="pad">
+  <div><button data-k="a">◀</button><button data-k="d">▶</button></div>
+  <div><button data-k="j">JAB</button><button data-k="k">CROSS</button><button data-k="l">KICK</button><button data-k="s">BLOCK</button></div>
+</div>
+<div id="overlay"><h1>KICK<span>:</span>ARCADE</h1><p>Кикбоксинг. 2 победы в раундах — и ты чемпион.</p>
+<p class="keys">A / D — ходить · J — джеб · K — кросс · L — хай-кик · S — блок</p>
+<button id="start">Начать бой</button></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
