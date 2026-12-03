@@ -58,9 +58,9 @@ function pose(f,dt){
   let aF=.9,aR=1.1,lF=0,lR=0;
   if(f.block){aF=aR=1.5}
   if(A){const s=Math.sin(Math.PI*Math.min(A.t/A.dur,1));
-    if(A.arm==='aF')aF=.9+.7*s;if(A.arm==='aR')aR=1.1+.5*s;if(A.arm==='lF'){lF=1.6*s;aF=.9-.3*s;g.T.rotation.z=-.25*s}else g.T.rotation.z=0}
-  else g.T.rotation.z=0;
-  if(f.stun>0){aF=aR=.2;g.T.rotation.z=.25}
+    if(A.arm==='aF')aF=.9+.7*s;if(A.arm==='aR')aR=1.1+.5*s;if(A.arm==='lF'){lF=1.6*s;aF=.9-.3*s;f.T.rotation.z=-.25*s}else f.T.rotation.z=0}
+  else f.T.rotation.z=0;
+  if(f.stun>0){aF=aR=.2;f.T.rotation.z=.25}
   f.aF.rotation.z=aF;f.aR.rotation.z=aR;f.lF.rotation.z=lF;f.lR.rotation.z=lR;
   g.position.x=f.x;
   if(f.fall!==undefined){f.fall=Math.min(f.fall+dt*2.2,1.45);g.rotation.z=f.fall;g.position.y=-.3*f.fall}
@@ -102,11 +102,16 @@ function loop(){
     tick(P,E,dt);tick(E,P,dt);pose(P,dt);pose(E,dt);
     $('hp1').style.width=P.hp+'%';$('hp2').style.width=E.hp+'%';$('st1').style.width=P.st+'%';$('st2').style.width=E.st+'%';
     const mid=(P.x+E.x)/2,span=Math.abs(E.x-P.x);
-    cam.position.x+=(mid-cam.position.x)*.1;cam.position.y=2.8;cam.position.z=7.5+span*.35+(innerWidth<innerHeight?4:0);
+    cam.position.x+=(mid-cam.position.x)*.1;cam.position.y=2.8;cam.position.z=7.5+span*.35;
     cam.lookAt(cam.position.x,1.6,0);
   }
   crowd.forEach(c=>c.position.y=c.userData.y+Math.abs(Math.sin(T*3+c.userData.p))*.08);
   ren.render(scene,cam);
 }
+$('start').onclick=async()=>{
+  $('overlay').classList.add('hide');reset();say('ROUND '+round);
+  try{const d=document.documentElement;
+    if(d.requestFullscreen&&!document.fullscreenElement)await d.requestFullscreen({navigationUI:'hide'});
+    if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock('landscape')}catch(e){}
+};
 reset();over=true;cam.position.set(0,2.8,9);loop();
-$('start').onclick=()=>{$('overlay').classList.add('hide');reset();say('ROUND '+round)};
